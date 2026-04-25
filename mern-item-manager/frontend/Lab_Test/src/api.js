@@ -1,0 +1,11 @@
+import axios from 'axios';
+
+const API = axios.create({
+  // Fallback to localhost if VITE_API_URL is not set
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+});
+
+export const getItems = () => API.get('/items');
+export const createItem = (data) => API.post('/items', data);
+export const deleteItem = (id) => API.delete(`/items/${id}`);
+export const updateItem = (id, data) => API.put(`/items/${id}`, data);
